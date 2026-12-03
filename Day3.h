@@ -13,4 +13,6 @@ protected:
 	uint64_t PartB_impl() override;
 
 private:
+	uint64_t m_Width, m_Height;
+	std::vector<uint64_t> m_TreeIndexList;
 };
