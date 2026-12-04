@@ -13,4 +13,5 @@ protected:
 	uint64_t PartB_impl() override;
 
 private:
+	std::vector<std::string> m_BarcodeList;
 };

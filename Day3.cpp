@@ -15,6 +15,7 @@ void Day3::IngestData()
 		std::println("Failed to open input file");
 		return;
 	}
+
 	m_TreeIndexList.clear();
 	std::string rowStr;
 	uint32_t rowIdx = 0;
