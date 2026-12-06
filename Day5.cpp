@@ -1,9 +1,9 @@
 #include "Day5.h"
 #include <string>
 #include <cmath>
-#include <queue>
 #include <numeric>
 #include <print>
+#include <queue>
 
 Day5::Day5()
 {
@@ -72,7 +72,7 @@ uint64_t Day5::PartA_impl()
 	{
 		for (uint64_t numFront : frontier)
 		{
-			for (uint8_t btnIdx = 0; btnIdx < m_BtnFuncList.size(); btnIdx++)
+			for (uint32_t btnIdx = 0; btnIdx < m_BtnFuncList.size(); btnIdx++)
 			{
 				uint64_t num = numFront;
 				m_BtnFuncList[btnIdx](num);
@@ -88,39 +88,36 @@ uint64_t Day5::PartA_impl()
 	}
 	return std::accumulate(m_PossibleResultList.begin(), m_PossibleResultList.end(), 0);
 }
+
+
 
 uint64_t Day5::PartB_impl()
 {
 	m_PossibleResultList.clear();
 	m_PossibleResultList.insert(0);
-	std::vector<uint64_t> frontier, next;
-	frontier.emplace_back(0);
 
-	for(int i = 1; frontier.size() != 0; i++)
+	std::queue<uint64_t> openList;
+	openList.push(0);
+
+	while (openList.size() != 0)
 	{
-		std::println("----- Iteration {} -----", i);
-		for (uint64_t numFront : frontier)
+		for (int btnIdx = 0; btnIdx < m_BtnFuncList.size(); btnIdx++)
 		{
-			for (uint8_t btnIdx = 0; btnIdx < m_BtnFuncList.size(); btnIdx++)
+			uint64_t testNum = openList.front();
+			m_BtnFuncList[btnIdx](testNum);
+			if (testNum < 10000 && !m_PossibleResultList.contains(testNum))
 			{
-				uint64_t num = numFront;
-				m_BtnFuncList[btnIdx](num);
-				if (num < 10000 && !m_PossibleResultList.contains(num))
-				{
-					m_PossibleResultList.insert(num);
-					next.emplace_back(num);
-					std::print("{} ", num);
-				}
+				m_PossibleResultList.emplace(testNum);
+				openList.push(testNum);
 			}
 		}
-		frontier = next;
-		next.clear();
-		std::println("");
+		openList.pop();
 	}
+
 	return std::accumulate(m_PossibleResultList.begin(), m_PossibleResultList.end(), 0);
 }
 
-void Day5::Append(uint64_t& source, uint8_t newDigit)
+void Day5::Append(uint64_t& source, uint64_t newDigit)
 {
 	source *= 10;
 	source += newDigit;
@@ -131,13 +128,13 @@ void Day5::Multiply(uint64_t& source, uint64_t factor)
 	source *= factor;
 }
 
-void Day5::Divide(uint64_t& source, uint8_t divisor)
+void Day5::Divide(uint64_t& source, uint64_t divisor)
 {
 	long double res = (long double)source / divisor;
 	source = std::floor(res);
 }
 
-void Day5::Replace(uint64_t& source, uint8_t target, uint8_t result)
+void Day5::Replace(uint64_t& source, uint64_t target, uint64_t result)
 {
 	std::string sourceStr = std::to_string(source);
 	target += 48;
@@ -153,9 +150,9 @@ void Day5::Octal(uint64_t& source)
 {
 	uint64_t decimal = source;
 	source = 0;
-	for (uint8_t decDigitVal = 1; decimal > 0; decDigitVal *= 10)
+	for (uint64_t decDigitVal = 1; decimal > 0; decDigitVal *= 10)
 	{
-		uint8_t remainder = decimal % 8;
+		uint64_t remainder = decimal % 8;
 		source += remainder * decDigitVal;
 		decimal /= 8;
 	}
