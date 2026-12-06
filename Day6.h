@@ -21,7 +21,9 @@ private:
 	public:
 		std::set<uint64_t> connectionSet;
 		uint64_t distFromA = (uint64_t)-1, distFromB = (uint64_t)-1;
+
 	};
 
 	std::map<uint64_t, Node> m_NodeList;
+	std::map<const uint64_t, Node>::iterator m_NodeA, m_NodeB;
 };
