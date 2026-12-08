@@ -16,7 +16,23 @@ protected:
 	uint64_t PartB_impl() override;
 
 private:
-	std::map <std::string, std::string> m_RuleList;
+#pragma region rules
+	struct RuleOffset
+	{
+		AoC::Vector2<int64_t> Offset;
+		std::string Target;
+	};
+	struct RuleBetween
+	{
+		std::string A, B;
+	};
+	struct RuleExtend
+	{
+		std::string Base, Guide;
+	};
+#pragma endregion
+
+	std::map <std::string, std::vector<std::variant<RuleOffset, RuleBetween, RuleExtend>>> m_RuleList;
 	std::map <std::string, AoC::Vector2<int64_t>> m_CoordList;
 
 	void FindLocation(std::string location);
