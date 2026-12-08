@@ -155,6 +155,7 @@
     <ClInclude Include="Day8.h" />
     <ClInclude Include="Day9.h" />
     <ClInclude Include="Days.h" />
+    <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Inputs\Day1.txt" />
