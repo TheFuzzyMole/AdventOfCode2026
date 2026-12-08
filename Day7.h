@@ -17,6 +17,14 @@ protected:
 
 private:
 #pragma region rules
+	/*
+	Every rule specifies an equation on the location X and Y. eg The between rule “a is between b and c” equates to
+	a - (c-b)/2 = (0,0)
+	a + b*0.5 - c*0.5 = (0,0)
+	The offset rule “a is b plus some offset”
+	a = b + offset
+	a - b + offset = (0,0)
+	*/
 	struct RuleOffset
 	{
 		AoC::Vector2<int64_t> Offset;

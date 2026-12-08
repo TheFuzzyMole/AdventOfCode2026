@@ -13,4 +13,6 @@ protected:
 	uint64_t PartB_impl() override;
 
 private:
+	std::string m_Seed;
+	uint64_t m_Start, m_Length;
 };
