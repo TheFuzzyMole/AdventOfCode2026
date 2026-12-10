@@ -1,5 +1,6 @@
 #include "Day9.h"
 #include <set>
+#include <print>
 
 const std::bitset<6> NONE(0b000000);
 const std::bitset<6> ALL(0b111111);
@@ -101,7 +102,7 @@ uint64_t Day9::PartA_impl()
 				{
 					if (m_Map[mapIdx - 1].count() > 1)
 					{
-						m_Map[mapIdx - 1] &= ~(LR | RD | RU); collapsed = true;
+						m_Map[mapIdx - 1] &= ~(LR | RD | RU);
 					}
 				}
 				//not on the right
@@ -109,7 +110,7 @@ uint64_t Day9::PartA_impl()
 				{
 					if (m_Map[mapIdx + 1].count() > 1)
 					{
-						m_Map[mapIdx + 1] &= ~(LR | LD | LU); collapsed = true;
+						m_Map[mapIdx + 1] &= ~(LR | LD | LU);
 					}
 				}
 				//not on the top
@@ -117,7 +118,7 @@ uint64_t Day9::PartA_impl()
 				{
 					if (m_Map[mapIdx - m_Width].count() > 1)
 					{
-						m_Map[mapIdx - m_Width] &= ~(UD | LD | RD); collapsed = true;
+						m_Map[mapIdx - m_Width] &= ~(UD | LD | RD);
 					}
 				}
 				//not on the bottom
@@ -125,7 +126,7 @@ uint64_t Day9::PartA_impl()
 				{
 					if (m_Map[mapIdx + m_Width].count() > 1)
 					{
-						m_Map[mapIdx + m_Width] &= ~(UD | LU | RU); collapsed = true;
+						m_Map[mapIdx + m_Width] &= ~(UD | LU | RU);
 					}
 				}
 			}
@@ -192,11 +193,11 @@ uint64_t Day9::PartA_impl()
 					}
 				}
 			}
-			
+			collapsed = true;
 			closed.insert(mapIdx);
 		}
 	}
-	uint64_t cost = 0, x = 0, y = 0;
+	uint64_t cost = 0;
 	for (uint64_t mapIdx = 0; mapIdx < m_Map.size(); ++mapIdx)
 	{
 		if (m_Map[mapIdx].count() > 1) { continue; }
@@ -225,10 +226,8 @@ uint64_t Day9::PartA_impl()
 		{
 			cost += 13 * posFac;
 		}
-		x++;
-		y += (x == m_Width); x %= m_Width;
+		
 	}
-
 	return cost;
 }
 
